@@ -180,9 +180,9 @@ export default function HomePage() {
                   org: "Datagroup Technologies",
                   time: "2019 — 2022",
                   bullets: [
-                    "Shipped and maintained production code using JavaScript, HTML, CSS, TypeScript, React, PostgreSQL across client web applications, serving as a senior IC other engineers relied on for technical direction.",
-                    "Diagnosed and resolved issues across AWS intances and client apps, owned QA and cross-browser/accessibility testing, and improved monitoring processes.",
-                    "Collaborated directly with designers and stakeholders to gather requirements and deliver UI updates, feature enhancements, and CMS improvements.",
+                    "Shipped and maintained production code using TypeScript, JavaScript, React, HTML, CSS, PostgreSQL across client web applications, served as a senior IC other engineers relied on for technical direction.",
+                    "Diagnosed and resolved issues across AWS cloud instances and client apps, owned QA and cross-browser/accessibility testing, and improved monitoring through CloudWatch automated alerts and uptime monitoring.",
+                    "Collaborated directly with designers and stakeholders to gather requirements and deliver UI component updates, feature enhancements, and CMS improvements.",
                     "Drove front-end architecture decisions for client websites and applications across performance, accessibility (WCAG 2.1 AA) standards to meet NC ADA compliance requirements.",
                   ],
                   href: "https://dtinetworks.com",
