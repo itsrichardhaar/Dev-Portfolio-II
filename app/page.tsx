@@ -19,8 +19,8 @@ export default function HomePage() {
             As a full-stack engineer, I thrive working in a team to design, build, and optimize software solutions, web
             applications, automation workflows, and AI-powered solutions. I enjoy solving complex technical challenges and
             finding innovative ways to improve efficiency, streamline operations, and deliver measurable business value.  My
-            background has equipped me with the skills to create secure, scalable, realiable systems that meet the needs of
-            users while maitaining a high standard of code quality.
+            background has equipped me with the skills to create secure, scalable, reliable systems that meet the needs of
+            users while maintaining a high standard of code quality.
           </RevealParagraph>
 
           <RevealParagraph>

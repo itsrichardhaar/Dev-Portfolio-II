@@ -98,7 +98,7 @@ export const projects: Project[] = [
     title: "JTA AI Tool",
     year: 2026,
     summary:
-      "Contributed to the development of a custom Job Task Analysis AI chat tool for the EarthCntr. The tool helps NC Community Colleges leaders identify the necessary knowledge, skills, and abilities to align curriculums with workforce needs.",
+      "Contributed to the development of a custom Job Task Analysis AI chat tool for the EarthCntr. The tool helps NC Community College leaders identify the necessary knowledge, skills, and abilities to align curriculums with workforce needs.",
     madeAt: "Springer Studios",
     builtWith: ["JavaScript", "Python", "Azure Foundry", "REST API"],
     link: "https://earthcntr.org/jta-ai-tool",
@@ -151,7 +151,7 @@ export const projects: Project[] = [
     slug: "three-d-model-configurator",
     title: "BuiltRite Model Configurator",
     year: 2025,
-    summary: "Built with React + TypeScript, this application leverages three.js to render a 3D storage facility model. The application allows users to customzie their own digital building and dynamically select textures that are mapped to different mesh layers.",
+    summary: "Built with React + TypeScript, this application leverages three.js to render a 3D storage facility model. The application allows users to customize their own digital building and dynamically select textures that are mapped to different mesh layers.",
     madeAt: "Springer Studios",
     builtWith: ["React", "Three.js", "TypeScript", "JavaScript"],
     link: "https://built-rite-model-configurator-59t1.vercel.app",
@@ -178,7 +178,8 @@ export const projects: Project[] = [
     madeAt: "Springer Studios",
     builtWith: ["WordPress" ,"PHP", "JavaScript", "SQL"],
     link: "https://cvcc.edu/programs-of-study/",
-    featured: false, 
+    featured: false,
+    images: [{ src: "/images/Programs-Filter.png", alt: "CVCC programs of study filter", width: 874, height: 667 }],
   },
   { 
     slug: "project-management-app-2025", 
@@ -263,7 +264,7 @@ export const projects: Project[] = [
     title: "Springer Studios Redesign", 
     year: 2024, 
     summary:
-      "Collaborated on the site design and development of the new Springer Studios webiste. We pivoted from using WordPress CMS to using Webflow CMS.",
+      "Collaborated on the site design and development of the new Springer Studios website. We pivoted from using WordPress CMS to using Webflow CMS.",
     madeAt: "Springer Studios", 
     builtWith: ["Webflow", "jQuery", "GSAP", "SwiperJS"], 
     link: "https://www.springerstudios.com", 
@@ -318,7 +319,7 @@ export const projects: Project[] = [
     title: "Southeastern Community College", 
     year: 2023, 
     summary:
-      "Built and deployed a full wesbite redesign for Southeastern Community College.",
+      "Built and deployed a full website redesign for Southeastern Community College.",
     madeAt: "Springer Studios", 
     builtWith: ["WordPress", "PHP", "JavaScript"], 
     link: "https://www.sccnc.edu", 

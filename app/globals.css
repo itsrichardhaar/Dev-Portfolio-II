@@ -1,6 +1,12 @@
 /* Tailwind v4 */
 @import "tailwindcss";
 
+/* Inter is loaded by next/font in app/layout.tsx and exposed as --font-inter.
+   `inline` makes utilities reference the font variable directly. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
 @theme {
   --color-bg: rgb(16, 21, 34);      /* deep navy background */
   --color-heading: #ffffff;         /* white headings */
