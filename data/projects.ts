@@ -62,23 +62,41 @@ export const projects: Project[] = [
     link: "https://github.com/itsrichardhaar/Mesh",
     featured: true,
     featuredOrder: 1,
-    images: [{ src: "/images/mesh-dashboard.png", alt: "Mesh Desktop App Workspace View", width: 1220, height: 794 }],
+    images: [{ src: "/images/home.png", alt: "Mesh home dashboard with token usage trend and breakdowns by type, model, and project", width: 2880, height: 1800 }],
     caseStudy: {
-      draft: true, // TODO: write section copy, then remove this line to publish
-      role: "", // TODO: e.g. "Designer & engineer"
+      role: "Full-Stack Engineer",
       sections: [
         {
           heading: "Project discovery",
-          body: [], // TODO
-          images: [{ src: "/images/mesh-view.png", alt: "Mesh recent projects view", width: 1828, height: 1388 }],
+          body: [
+            "Mesh has no project list of its own. It reads the session history Claude Code already writes to ~/.claude/projects/, where every directory you run claude in gets a folder of .jsonl session files.",
+            "Each folder with at least one session becomes a project. Mesh resolves the real path from the newest session's working directory and sorts projects by last activity, so the sidebar always reflects where you've actually been working. Nothing is registered or synced: Claude Code's own files are the source of truth.",
+          ],
+          images: [{ src: "/images/heatmap.png", alt: "Mesh dashboard with a year-long usage heatmap and the project sidebar", width: 2880, height: 1800 }],
         },
-        { heading: "Token usage & cost analytics", body: [] }, // TODO
+        {
+          heading: "Token usage & cost analytics",
+          body: [
+            "The home dashboard turns raw session logs into usage you can read at a glance: tokens or cost by day, week, or month, with totals for today, the last seven days, and the current month, filterable by project and time range.",
+            "Usage breaks down by token type (input, output, cache read, cache write), by model, and by project, and a heatmap view shows which days were busiest. A plan-fee card prices usage at API rates and compares it to the subscription fee, and a recent-sessions table lists each session's tokens, notional cost, and duration with a link to jump straight into it.",
+          ],
+        },
         {
           heading: "Session transcripts & embedded terminals",
-          body: [], // TODO
-          images: [{ src: "/images/Mesh-workspace.png", alt: "Mesh session transcript and terminal view", width: 1480, height: 887 }],
+          body: [
+            "Opening a project shows its file tree alongside every Claude Code session run there. Transcripts render as readable conversations, with tool calls like Bash commands shown inline under the assistant's reply.",
+            "Resume in terminal reopens any past session in a live terminal embedded in the app, so you can pick up a conversation without hunting for its session ID. A read-only file editor sits in the same workspace for checking code while you read.",
+          ],
+          images: [{ src: "/images/workspace-transcript.png", alt: "Mesh project workspace showing the file tree, session list, and a rendered session transcript", width: 2880, height: 1800 }],
         },
-        { heading: "LLM-powered project analyses", body: [] }, // TODO
+        {
+          heading: "Claude Code usage quota chip",
+          body: [
+            "A chip in the title bar shows how much of the Claude Code subscription quota has been used in the current 5-hour and weekly windows.",
+            "Clicking it opens the detail view, pulled live from the subscription: percent used, percent left, and time until each window resets, so a limit is visible before you hit it.",
+          ],
+          images: [{ src: "/images/quota.png", alt: "Claude Code quota popover showing 5-hour and weekly usage windows with reset times", width: 660, height: 428 }],
+        },
       ],
     },
   },
