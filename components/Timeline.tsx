@@ -101,7 +101,7 @@ export default function Timeline({
             {!isLast && (
               <span
                 aria-hidden="true"
-                className="absolute left-3 top-5 bottom-[-1.25rem] w-px bg-neutral-200 dark:bg-neutral-800 lg:hidden"
+                className="absolute left-3 top-5 bottom-[-1.25rem] w-px lg:hidden bg-neutral-800"
               />
             )}
             <span
@@ -109,8 +109,8 @@ export default function Timeline({
               className={[
                 "absolute left-3 top-4 h-2 w-2 -translate-x-1/2 rounded-full transition-all duration-200 lg:hidden",
                 isActive
-                  ? "bg-emerald-500 ring-4 ring-emerald-200/80 dark:ring-emerald-900/70 scale-110"
-                  : "bg-emerald-400 ring-2 ring-emerald-200 dark:ring-emerald-900 scale-100",
+                  ? "bg-emerald-500 ring-4 scale-110 ring-emerald-900/70"
+                  : "bg-emerald-400 ring-2 scale-100 ring-emerald-900",
               ].join(" ")}
             />
 
@@ -118,7 +118,7 @@ export default function Timeline({
               {!isLast && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-3 top-5 bottom-[-1.25rem] w-px bg-neutral-200 dark:bg-neutral-800"
+                  className="absolute left-3 top-5 bottom-[-1.25rem] w-px bg-neutral-800"
                 />
               )}
               <span
@@ -126,8 +126,8 @@ export default function Timeline({
                 className={[
                   "absolute left-3 top-4 h-2 w-2 -translate-x-1/2 rounded-full transition-all duration-200",
                   isActive
-                    ? "bg-emerald-500 ring-4 ring-emerald-200/80 dark:ring-emerald-900/70 scale-110"
-                    : "bg-emerald-400 ring-2 ring-emerald-200 dark:ring-emerald-900 scale-100",
+                    ? "bg-emerald-500 ring-4 scale-110 ring-emerald-900/70"
+                    : "bg-emerald-400 ring-2 scale-100 ring-emerald-900",
                 ].join(" ")}
               />
               <div className="pl-6 pt-3 text-xs sm:text-sm text-neutral-500">
@@ -178,7 +178,7 @@ export default function Timeline({
                 <div className="text-sm text-neutral-500">{it.org}</div>
               </div>
               {it.bullets?.length ? (
-                <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-neutral-700 dark:text-neutral-300">
+                <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-neutral-300">
                   {it.bullets.map((b, i) => (
                     <li key={i}>{b}</li>
                   ))}

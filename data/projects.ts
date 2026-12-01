@@ -37,7 +37,6 @@ export const projects: Project[] = [
     "Edge-rendered pages with fast TTFB",
     "Accessible components with testing"
   ],
-  images: [{ src: "/images/kenii-dashboard.png", alt: "Kenii Catalog Dashboard" }]
   },
   {
     slug: "mesh",

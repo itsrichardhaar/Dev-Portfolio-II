@@ -45,11 +45,11 @@ export default function Section({ id, title, subtitle, children, className }: Pr
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-2 max-w-prose text-neutral-600 dark:text-neutral-400">
+        <p className="mt-2 max-w-prose text-neutral-400">
           {subtitle}
         </p>
       )}
-      <div className="prose prose-neutral mt-6 max-w-none dark:prose-invert">
+      <div className="prose mt-6 max-w-none">
         {children}
       </div>
     </motion.section>

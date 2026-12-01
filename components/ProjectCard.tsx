@@ -45,12 +45,9 @@ function ProjectCardImpl({ project }: { project: Project }) {
     <CardLinkWrapper href={internalHref} external={externalHref}>
       <article
         className={[
-          // layout & spacing
-          "group rounded-xl border border-border/80 px-5 pt-5 pb-5 first:border-0",
-          // compositing & paint-friendly hover
+          "group rounded-xl px-5 pt-5 pb-5",
           "transition-colors duration-200",
           "hover:bg-[rgba(45,212,191,0.1)]",
-          "hover:border-neutral-300 dark:hover:border-neutral-700",
         ].join(" ")}
       >
         {/* 👇 stack on mobile, row on sm+ */}
@@ -58,7 +55,7 @@ function ProjectCardImpl({ project }: { project: Project }) {
           {/* Thumbnail */}
           <div
             className={[
-              "relative overflow-hidden rounded-lg border border-border/60",
+              "relative overflow-hidden rounded-lg border border-copy",
               // fixed boxes
               "h-40 w-full sm:h-24 sm:w-32 md:h-28 md:w-36",
               "shrink-0",

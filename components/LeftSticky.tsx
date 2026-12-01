@@ -67,7 +67,7 @@ export default function LeftSticky({
         <h1 className="text-heading text-4xl font-bold tracking-tight sm:text-5xl">
           Richard Haar
         </h1>
-        <p className="mt-2 lg:mt-3 max-w-md text-base sm:text-lg font-semibold text-neutral-600 dark:text-neutral-400">
+        <p className="mt-2 lg:mt-3 max-w-md text-base sm:text-lg font-semibold text-neutral-400">
           Full-Stack Engineer.
         </p>
       </motion.div>
@@ -82,8 +82,8 @@ export default function LeftSticky({
                   "gap-2 px-1.5 py-1.5 text-sm",
                   "lg:gap-3 lg:px-2 lg:py-2 lg:text-base",
                   active === s.id
-                    ? "font-bold text-neutral-900 dark:text-white"
-                    : "text-copy hover:text-neutral-900 dark:hover:text-white dark:text-neutral-400",
+                    ? "font-bold text-white"
+                    : "hover:text-white text-neutral-400",
                 ].join(" ")}
               >
                 {/* animated underline/rail */}
@@ -94,8 +94,8 @@ export default function LeftSticky({
                   className={[
                     "h-px shrink-0",
                     active === s.id
-                      ? "bg-neutral-900 dark:bg-white w-8 lg:w-10"
-                      : "bg-neutral-300 dark:bg-neutral-700 w-6 lg:w-8",
+                      ? "w-8 lg:w-10 bg-white"
+                      : "w-6 lg:w-8 bg-neutral-700",
                   ].join(" ")}
                 />
                 {s.label}
@@ -114,7 +114,7 @@ export default function LeftSticky({
           <li>
             <a
               href="https://github.com/itsrichardhaar"
-              className="hover:text-neutral-900 dark:hover:text-white"
+              className="hover:text-white"
               aria-label="GitHub"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -125,7 +125,7 @@ export default function LeftSticky({
           <li>
             <a
               href="https://www.linkedin.com/in/richard-haar-a81916155/"
-              className="hover:text-neutral-900 dark:hover:text-white"
+              className="hover:text-white"
               aria-label="LinkedIn"
             >
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -136,7 +136,7 @@ export default function LeftSticky({
           <li>
             <a
               href="mailto:richard@springerstudios.com"
-              className="hover:text-neutral-900 dark:hover:text-white"
+              className="hover:text-white"
             >
               richard@springerstudios.com
             </a>

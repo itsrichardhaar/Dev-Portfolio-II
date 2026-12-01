@@ -60,7 +60,7 @@ export default function HomePage() {
 
       <main
         ref={scrollRef}
-        className="scrollport relative z-10 lg:col-span-7 lg:h-screen lg:min-h-0 lg:overflow-y-auto lg:pt-6 lg:pb-16 lg:pr-6 [scrollbar-gutter:stable]"
+        className="relative z-10 lg:col-span-7 lg:h-screen lg:min-h-0 lg:overflow-y-auto lg:pt-6 lg:pb-16 lg:pr-6 [scrollbar-gutter:stable]"
       >
         <div className="py-10 lg:py-0">
           <Section id="about" title="About">

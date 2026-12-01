@@ -43,7 +43,7 @@ export default async function ProjectPage({ params }: Props) {
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <Link
         href="/"
-        className="link-underline text-sm text-neutral-600 underline-offset-4 dark:text-neutral-400 no-underline"
+        className="link-underline text-sm underline-offset-4 no-underline text-neutral-400"
       >
         ← Back to home
       </Link>
@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
           {p.images.map((img, i) => (
             <div
               key={i}
-              className="overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800"
+              className="overflow-hidden rounded-xl border border-neutral-800"
             >
               {img.width && img.height ? (
                 <Image
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
       ) : null}
 
       {p.description?.length ? (
-        <div className="prose prose-neutral mt-8 dark:prose-invert">
+        <div className="prose mt-8">
           {p.description.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: Props) {
       ) : null}
 
       {p.highlights?.length ? (
-        <div className="prose prose-neutral mt-6 dark:prose-invert">
+        <div className="prose mt-6">
           <h2>Highlights</h2>
           <ul>
             {p.highlights.map((h, i) => (
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: Props) {
       <footer className="mt-10 flex gap-4">
         {p.link ? (
           <a
-            className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
+            className="rounded-md border px-3 py-1.5 text-sm border-neutral-700 hover:bg-neutral-900"
             href={p.link}
             target="_blank"
             rel="noreferrer"
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: Props) {
           </a>
         ) : null}
         <Link
-          className="link-underline no-underline rounded-md border border-neutral-300 px-3 py-1.5 text-sm hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900"
+          className="link-underline no-underline rounded-md border px-3 py-1.5 text-sm border-neutral-700 hover:bg-neutral-900"
           href="/archive"
         >
           View archive
