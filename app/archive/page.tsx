@@ -43,7 +43,9 @@ export default function ArchivePage() {
                   {p.year ?? "—"}
                 </td>
                 <td className="px-4 py-3">
-                  <div className="font-medium">{p.title}</div>
+                  <Link href={`/projects/${p.slug}`} className="link-underline font-medium text-white">
+                    {p.title}
+                  </Link>
                   {p.summary && (
                     <div className="mt-1 max-w-prose text-neutral-400">
                       {p.summary}
@@ -65,7 +67,7 @@ export default function ArchivePage() {
                     <a
                       href={p.link}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="link-underline no-underline"
                     >
                       Visit ↗
@@ -86,7 +88,11 @@ export default function ArchivePage() {
           {rows.map((p) => (
             <li key={p.slug} className="py-4">
               <div className="flex items-baseline justify-between">
-                <h2 className="text-base font-semibold">{p.title}</h2>
+                <h2 className="text-base font-semibold">
+                  <Link href={`/projects/${p.slug}`} className="link-underline text-white">
+                    {p.title}
+                  </Link>
+                </h2>
                 <span className="ml-4 text-sm text-neutral-500">{p.year ?? "—"}</span>
               </div>
               {p.summary && (
@@ -109,7 +115,7 @@ export default function ArchivePage() {
                   <a
                     href={p.link}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="text-sm underline underline-offset-2"
                   >
                     Visit ↗
