@@ -5,6 +5,8 @@
   --color-bg: rgb(16, 21, 34);      /* deep navy background */
   --color-heading: #ffffff;         /* white headings */
   --color-copy: rgb(148, 163, 184); /* muted body text */
+  --color-highlight: rgb(45, 212, 191); /* teal: hover fills, tag backgrounds (used at /10, /25) */
+  --color-accent: rgb(94, 234, 212);    /* teal: tag text */
 }
 
 @layer components {

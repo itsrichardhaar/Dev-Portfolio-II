@@ -9,7 +9,7 @@ export default function TagList({ tags, className = "" }: Props) {
       {tags.map((t) => (
         <li
           key={t}
-          className="rounded-full border border-[rgba(45,212,191,0.25)] bg-[rgba(45,212,191,0.1)] px-2.5 py-1 text-[11px] leading-none text-[rgb(94,234,212)]"
+          className="rounded-full border border-highlight/25 bg-highlight/10 px-2.5 py-1 text-[11px] leading-none text-accent"
         >
           {t}
         </li>

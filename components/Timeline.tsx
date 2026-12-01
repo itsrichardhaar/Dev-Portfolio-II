@@ -94,7 +94,7 @@ export default function Timeline({
                 "pl-10 pr-3 py-3.5",
                 "lg:pl-4 lg:pr-4 lg:py-4",
                 "transition-all duration-200",
-                isActive ? "bg-[rgba(45,212,191,0.1)]" : "hover:bg-[rgba(45,212,191,0.1)]",
+                isActive ? "bg-highlight/10" : "hover:bg-highlight/10",
                 it.href
                   ? "cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/70"
                   : "",

@@ -15,8 +15,7 @@ type Props = {
 const EASE: Transition["ease"] = [0.22, 1, 0.36, 1];
 
 const sectionVariants: Variants = {
-  hidden: { opacity: 0},
-  // functional variant
+  hidden: { opacity: 0 },
   show: (i = 0) => ({
     opacity: 1,
     transition: {
@@ -38,7 +37,6 @@ export default function Section({ id, title, subtitle, children, className }: Pr
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      // if you want to pass a custom index later:
       custom={0}
     >
       <h2 className="text-heading text-2xl font-bold tracking-tight sm:text-3xl">
@@ -55,6 +53,3 @@ export default function Section({ id, title, subtitle, children, className }: Pr
     </motion.section>
   );
 }
-
-
-

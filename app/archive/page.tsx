@@ -56,7 +56,7 @@ export default function ArchivePage() {
                 <td className="px-4 py-3">
                   <ul className="flex flex-wrap gap-1">
                     {p.builtWith?.map((t) => (
-                      <li key={t} className="rounded-full bg-[rgba(45,212,191,0.1)] text-[rgb(94,234,212)] px-2 py-0.5 text-xs">
+                      <li key={t} className="rounded-full bg-highlight/10 text-accent px-2 py-0.5 text-xs">
                         {t}
                       </li>
                     )) || "—"}

@@ -13,7 +13,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         className={[
           "group rounded-xl px-5 pt-5 pb-5",
           "transition-colors duration-200",
-          "hover:bg-[rgba(45,212,191,0.1)]",
+          "hover:bg-highlight/10",
         ].join(" ")}
       >
         {/* stack on mobile, row on sm+ */}
