@@ -124,12 +124,29 @@ export const projects: Project[] = [
     featuredOrder: 2,
     images: [{ src: "/images/jta-tool.png", alt: "JTA AI Tool", width: 2626, height: 1742 }],
     caseStudy: {
-      draft: true, // TODO: write section copy, then remove this line to publish
-      role: "", // TODO
+      role: "Full-Stack Engineer",
       sections: [
-        { heading: "The challenge", body: [] }, // TODO
-        { heading: "How it works", body: [] }, // TODO
-        { heading: "What I built", body: [] }, // TODO
+        {
+          heading: "The challenge",
+          body: [
+            "A Job Task Analysis documents the tasks, knowledge, skills, and abilities a job requires. Community colleges use them to keep technician programs aligned with what employers actually need, but building one usually means a facilitated workshop with faculty and industry experts.",
+            "EARTh, a grant-funded center hosted by Central Carolina Community College, wanted a faster starting point: a tool that drafts a JTA in minutes so faculty and workforce staff arrive at their industry review with something to react to instead of a blank page.",
+          ],
+        },
+        {
+          heading: "How it works",
+          body: [
+            "The user enters an occupation or job title, and the assistant asks clarifying questions to narrow the role. It then generates tasks and KSAs that the user can refine in conversation, asking it to emphasize a skill area or revise a specific KSA by its number.",
+            "When the role is defined, one click sends the full conversation to the API, which returns a structured JTA as an Excel file. The output is a draft meant for validation with industry partners and subject matter experts, and the tool says so up front.",
+          ],
+        },
+        {
+          heading: "What I built",
+          body: [
+            "I built the front end and ported it into a Drupal node template and library on the EARTh site. The chat client posts the conversation history to an Azure-hosted REST API and handles the Excel download, including filename parsing from the response headers and a fix for exports that failed when the download URL was revoked too early.",
+            "Sessions are anonymous: a random ID and the chat history live in local storage and clear when the user leaves the page, with a native prompt guarding against an accidental close mid-conversation. I also added a Terms of Use gate that requires scrolling to the end before accepting, and a step-by-step feedback survey after each export that sends responses to Formspree.",
+          ],
+        },
       ],
     },
   },
