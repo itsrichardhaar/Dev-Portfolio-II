@@ -70,13 +70,13 @@ export const projects: Project[] = [
         {
           heading: "Project discovery",
           body: [], // TODO
-          images: [{ src: "/images/mesh-view.png", alt: "Mesh session transcript and terminal view", width: 1828, height: 1388 }],
+          images: [{ src: "/images/mesh-view.png", alt: "Mesh recent projects view", width: 1828, height: 1388 }],
         },
         { heading: "Token usage & cost analytics", body: [] }, // TODO
         {
           heading: "Session transcripts & embedded terminals",
           body: [], // TODO
-          images: [{ src: "/images/Mesh-workspace.png", alt: "Mesh recent projects view", width: 1480, height: 887 }],
+          images: [{ src: "/images/Mesh-workspace.png", alt: "Mesh session transcript and terminal view", width: 1480, height: 887 }],
         },
         { heading: "LLM-powered project analyses", body: [] }, // TODO
       ],
