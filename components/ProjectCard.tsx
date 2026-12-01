@@ -1,13 +1,10 @@
 // components/ProjectCard.tsx
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { memo } from "react";
 import type { Project } from "@/data/projects";
 import TagList from "@/components/TagList";
 
-function ProjectCardImpl({ project }: { project: Project }) {
+export default function ProjectCard({ project }: { project: Project }) {
   const thumb = project.images?.[0];
 
   return (
@@ -25,12 +22,8 @@ function ProjectCardImpl({ project }: { project: Project }) {
           <div
             className={[
               "relative overflow-hidden rounded-lg border border-copy",
-              // fixed boxes
               "h-40 w-full sm:h-24 sm:w-32 md:h-28 md:w-36",
               "shrink-0",
-              // promote
-              "transform-gpu will-change-transform [backface-visibility:hidden]",
-              "[transform:translateZ(0)]",
             ].join(" ")}
           >
             {thumb ? (
@@ -38,10 +31,8 @@ function ProjectCardImpl({ project }: { project: Project }) {
                 src={thumb.src}
                 alt={thumb.alt ?? project.title}
                 fill
-                sizes="(min-width: 1024px) 12rem, 9rem"
-                priority={false}
-                placeholder="empty"
-                decoding="async"
+                // full-width on mobile, 8–9rem box from sm up
+                sizes="(min-width: 640px) 9rem, 100vw"
                 className="object-cover select-none"
                 draggable={false}
               />
@@ -76,5 +67,3 @@ function ProjectCardImpl({ project }: { project: Project }) {
     </Link>
   );
 }
-
-export default memo(ProjectCardImpl);

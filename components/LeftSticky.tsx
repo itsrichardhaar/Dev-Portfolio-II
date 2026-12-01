@@ -2,8 +2,7 @@
 "use client";
 
 import { motion, type Variants, type Transition } from "framer-motion";
-
-type SectionLink = { id: string; label: string };
+import type { SectionLink } from "@/data/site";
 
 const EASE: Transition["ease"] = [0.22, 1, 0.36, 1];
 

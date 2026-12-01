@@ -1,106 +1,79 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 
 export type SectionDef = { id: string; label: string };
 
+/**
+ * Tracks which section is active inside a scroll container (the right column on desktop).
+ *
+ * A section becomes active once its top passes a pivot line ~35% down the viewport
+ * (capped at 320px). Near the bottom of the container the last section wins, so short
+ * final sections can still be highlighted.
+ *
+ * Section offsets are cached and refreshed by a ResizeObserver, which also catches
+ * layout shifts from images and fonts loading.
+ */
 export default function useScrollSpy(
-  rootRef: React.RefObject<HTMLElement | null>,
+  rootRef: RefObject<HTMLElement | null>,
   sections: SectionDef[]
-): { active: string | undefined; recompute: () => void } {
+): string | undefined {
   const [active, setActive] = useState<string | undefined>(sections[0]?.id);
-  const topsRef = useRef<number[]>([]);
-  const debounceId = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const computeTop = (el: HTMLElement, root: HTMLElement) => {
-    const rTop = root.getBoundingClientRect().top;
-    const eTop = el.getBoundingClientRect().top;
-    return root.scrollTop + (eTop - rTop);
-  };
 
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
-    const getEls = () =>
-      sections
-        .map((s) => root.querySelector<HTMLElement>(`#${s.id}`))
-        .filter((el): el is HTMLElement => !!el);
+    const els = sections
+      .map((s) => root.querySelector<HTMLElement>(`#${s.id}`))
+      .filter((el): el is HTMLElement => !!el);
 
-    let els = getEls();
-
-    const recompute = () => {
-      els = getEls();
-      topsRef.current = els.map((el) => computeTop(el, root));
+    let tops: number[] = [];
+    const measure = () => {
+      const rootTop = root.getBoundingClientRect().top;
+      tops = els.map((el) => root.scrollTop + (el.getBoundingClientRect().top - rootTop));
     };
 
-    recompute();
-
-    const ro = new ResizeObserver(() => recompute());
-    ro.observe(root);
-    els.forEach((el) => ro.observe(el));
-
-    const mo = new MutationObserver(() => {
-      if (debounceId.current) clearTimeout(debounceId.current);
-      debounceId.current = setTimeout(recompute, 60);
-    });
-    mo.observe(root, { subtree: true, childList: true, attributes: true });
-
-    const imgs = root.querySelectorAll("img");
-    imgs.forEach((img) => {
-      if (!img.complete) img.addEventListener("load", recompute, { once: true });
-    });
-
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const { scrollTop, scrollHeight, clientHeight } = root;
-
-        const nearBottom = scrollHeight - (scrollTop + clientHeight) <= 24;
-        if (nearBottom) {
-          const lastId = sections[sections.length - 1]?.id ?? sections[0]?.id;
-          setActive((prev) => (prev === lastId ? prev : lastId));
-          ticking = false;
-          return;
-        }
-
+    const update = () => {
+      const { scrollTop, scrollHeight, clientHeight } = root;
+      let idx = 0;
+      if (scrollHeight - (scrollTop + clientHeight) <= 24) {
+        idx = sections.length - 1;
+      } else {
         const pivot = scrollTop + Math.min(clientHeight * 0.35, 320);
+        tops.forEach((top, i) => {
+          if (top <= pivot) idx = i;
+        });
+      }
+      const nextId = sections[idx]?.id;
+      setActive((prev) => (prev === nextId ? prev : nextId));
+    };
 
-        const tops = topsRef.current;
-        let idx = 0;
-        for (let i = 0; i < tops.length; i++) {
-          if (tops[i] <= pivot) idx = i;
-        }
-        const nextId = sections[idx]?.id ?? sections[0]?.id;
-        setActive((prev) => (prev === nextId ? prev : nextId));
-        ticking = false;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        update();
       });
     };
 
-    onScroll();
+    const ro = new ResizeObserver(() => {
+      measure();
+      update();
+    });
+    ro.observe(root);
+    els.forEach((el) => ro.observe(el));
+
+    measure();
+    update();
     root.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
       root.removeEventListener("scroll", onScroll);
       ro.disconnect();
-      mo.disconnect();
-      imgs.forEach((img) => img.removeEventListener("load", recompute));
-      if (debounceId.current) clearTimeout(debounceId.current);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [rootRef, sections]);
 
-  const recompute = () => {
-    const root = rootRef.current;
-    if (!root) return;
-    const els = sections
-      .map((s) => root.querySelector<HTMLElement>(`#${s.id}`))
-      .filter((el): el is HTMLElement => !!el);
-    topsRef.current = els.map((el) => computeTop(el, root));
-  };
-
-  return { active, recompute };
+  return active;
 }
-
-
-

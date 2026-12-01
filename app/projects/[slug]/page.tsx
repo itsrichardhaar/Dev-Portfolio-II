@@ -39,7 +39,7 @@ function showCaseStudy(p: Project) {
   return !!p.caseStudy && (!p.caseStudy.draft || process.env.NODE_ENV !== "production");
 }
 
-function Figure({ img, sizes, priority = false }: { img: ProjectImage; sizes: string; priority?: boolean }) {
+function Figure({ img, sizes, preload = false }: { img: ProjectImage; sizes: string; preload?: boolean }) {
   return (
     <figure>
       <div className="overflow-hidden rounded-xl border border-neutral-800">
@@ -49,7 +49,7 @@ function Figure({ img, sizes, priority = false }: { img: ProjectImage; sizes: st
           width={img.width}
           height={img.height}
           sizes={sizes}
-          priority={priority}
+          preload={preload}
           className="h-auto w-full"
         />
       </div>
@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: Props) {
       {p.images?.length ? (
         <div className="mt-8 grid gap-4">
           {p.images.map((img, i) => (
-            <Figure key={img.src} img={img} sizes="(min-width: 768px) 768px, 100vw" priority={i === 0} />
+            <Figure key={img.src} img={img} sizes="(min-width: 768px) 768px, 100vw" preload={i === 0} />
           ))}
         </div>
       ) : null}
