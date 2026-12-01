@@ -1,70 +1,29 @@
 // components/ProjectCard.tsx
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { memo } from "react";
 import type { Project } from "@/data/projects";
+import TagList from "@/components/TagList";
 
-type WrapperProps = {
-  href?: string | null;
-  external?: string | null;
-  children: React.ReactNode;
-};
-
-function CardLinkWrapper({ href, external, children }: WrapperProps) {
-  if (href) {
-    return (
-      <Link href={href} className="block w-full no-underline">
-        {children}
-      </Link>
-    );
-  }
-  if (external) {
-    return (
-      <a
-        href={external}
-        target="_blank"
-        rel="noreferrer"
-        className="block w-full no-underline"
-      >
-        {children}
-      </a>
-    );
-  }
-  return <div className="block w-full">{children}</div>;
-}
-
-function ProjectCardImpl({ project }: { project: Project }) {
-  const internalHref =
-    project.slug && !project.link ? `/projects/${project.slug}` : null;
-  const externalHref = project.link ?? null;
+export default function ProjectCard({ project }: { project: Project }) {
   const thumb = project.images?.[0];
 
   return (
-    <CardLinkWrapper href={internalHref} external={externalHref}>
+    <Link href={`/projects/${project.slug}`} className="block w-full no-underline">
       <article
         className={[
-          // layout & spacing
-          "group rounded-xl border border-border/80 px-5 pt-5 pb-5 first:border-0",
-          // compositing & paint-friendly hover
+          "group rounded-xl px-5 pt-5 pb-5",
           "transition-colors duration-200",
-          "hover:bg-[rgba(45,212,191,0.1)]",
-          "hover:border-neutral-300 dark:hover:border-neutral-700",
+          "hover:bg-highlight/10",
         ].join(" ")}
       >
-        {/* 👇 stack on mobile, row on sm+ */}
+        {/* stack on mobile, row on sm+ */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
           {/* Thumbnail */}
           <div
             className={[
-              "relative overflow-hidden rounded-lg border border-border/60",
-              // fixed boxes
+              "relative overflow-hidden rounded-lg border border-copy",
               "h-40 w-full sm:h-24 sm:w-32 md:h-28 md:w-36",
               "shrink-0",
-              // promote
-              "transform-gpu will-change-transform [backface-visibility:hidden]",
-              "[transform:translateZ(0)]",
             ].join(" ")}
           >
             {thumb ? (
@@ -72,10 +31,8 @@ function ProjectCardImpl({ project }: { project: Project }) {
                 src={thumb.src}
                 alt={thumb.alt ?? project.title}
                 fill
-                sizes="(min-width: 1024px) 12rem, 9rem"
-                priority={false}
-                placeholder="empty"
-                decoding="async"
+                // full-width on mobile, 8–9rem box from sm up
+                sizes="(min-width: 640px) 9rem, 100vw"
                 className="object-cover select-none"
                 draggable={false}
               />
@@ -103,28 +60,10 @@ function ProjectCardImpl({ project }: { project: Project }) {
               </p>
             )}
 
-            {project.builtWith?.length ? (
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {project.builtWith.map((t) => (
-                  <li
-                    key={t}
-                    className="rounded-full border border-[rgba(45,212,191,0.25)] bg-[rgba(45,212,191,0.1)] px-2.5 py-1 text-[11px] leading-none text-[rgb(94,234,212)]"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <TagList tags={project.builtWith} className="mt-3" />
           </div>
         </div>
       </article>
-    </CardLinkWrapper>
+    </Link>
   );
 }
-
-export default memo(ProjectCardImpl);
-
-
-
-
-

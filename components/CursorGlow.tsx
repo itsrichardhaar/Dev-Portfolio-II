@@ -3,84 +3,99 @@
 import { useEffect, useRef } from "react";
 
 type Props = {
-  /** Diameter in px of the glow (default 600 like your snippet) */
+  /** Radius in px of the glow gradient. */
   size?: number;
-  /** CSS color for the glow center (accepts rgba/hex/hsl). Default: rgba(29,78,216,0.15) */
+  /** CSS color for the glow center (rgba/hex/hsl). */
   color?: string;
-  /** Where the gradient fades out (0–100%). Default: 80% */
+  /** Where the gradient fades out (0–100%). */
   fade?: number;
-  /** Optional: only show on desktop pointers (default true) */
+  /** Hide on touch / coarse pointers. */
   desktopOnly?: boolean;
 };
 
-export default function MouseTracker({
+const EASE = 0.15; // smoothing factor per frame (0.1–0.25 feels good)
+const SETTLE_PX = 0.5; // stop animating once within half a pixel of the pointer
+
+/**
+ * Soft radial glow that trails the pointer.
+ *
+ * Performance: the glow is a fixed-size layer moved with `transform`, so each frame is a
+ * compositor-only update (no full-screen repaint of the blurred gradient). The rAF loop
+ * stops as soon as the glow settles and restarts on the next pointer move.
+ */
+export default function CursorGlow({
   size = 600,
-  color = "rgba(29, 78, 216, 0.15)", // Tailwind indigo-700 @ 0.15
+  color = "rgba(29, 78, 216, 0.15)",
   fade = 80,
   desktopOnly = true,
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const rafRef = useRef<number>(0);
-  const target = useRef({ x: 0, y: 0 });
-  const current = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    // initialize CSS variables
-    el.style.setProperty("--mx", "50vw");
-    el.style.setProperty("--my", "50vh");
-    el.style.setProperty("--msize", `${size}px`);
-    el.style.setProperty("--mcolor", color);
-    el.style.setProperty("--mfade", `${fade}%`);
-
-    const onMove = (e: PointerEvent) => {
-      target.current.x = e.clientX;
-      target.current.y = e.clientY;
-      if (!rafRef.current) rafRef.current = requestAnimationFrame(update);
-    };
-
-    const ease = 0.15; // smoothing (0.1–0.25 feels good)
-    const update = () => {
-      const { x: tx, y: ty } = target.current;
-      const { x, y } = current.current;
-      const nx = x + (tx - x) * ease;
-      const ny = y + (ty - y) * ease;
-      current.current = { x: nx, y: ny };
-      el.style.setProperty("--mx", `${nx}px`);
-      el.style.setProperty("--my", `${ny}px`);
-      rafRef.current = requestAnimationFrame(update);
-    };
-
-    // respect user preferences / touch devices if requested
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isCoarse = window.matchMedia("(pointer: coarse)").matches;
-    if ((prefersReduced || (desktopOnly && isCoarse))) {
+    if (prefersReduced || (desktopOnly && isCoarse)) {
       el.style.display = "none";
       return;
     }
 
+    const target = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const current = { ...target };
+    let raf = 0;
+
+    const place = () => {
+      el.style.transform = `translate3d(${current.x - size}px, ${current.y - size}px, 0)`;
+    };
+
+    const tick = () => {
+      current.x += (target.x - current.x) * EASE;
+      current.y += (target.y - current.y) * EASE;
+      if (Math.abs(target.x - current.x) < SETTLE_PX && Math.abs(target.y - current.y) < SETTLE_PX) {
+        current.x = target.x;
+        current.y = target.y;
+        place();
+        raf = 0;
+        return;
+      }
+      place();
+      raf = requestAnimationFrame(tick);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    place();
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onMove);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (raf) cancelAnimationFrame(raf);
     };
-  }, [size, color, fade, desktopOnly]);
+  }, [size, desktopOnly]);
 
   return (
+    // Blend mode sits on the fixed wrapper: it forms the stacking context that composites
+    // against the page.
     <div
-      ref={ref}
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-[60]"
-      style={{
-        // Use a CSS var–driven radial gradient like your original
-        background:
-          "radial-gradient(var(--msize) circle at var(--mx) var(--my), var(--mcolor), transparent var(--mfade))",
-        transition: "background 0.1s ease", // keeps parity with your old version
-        mixBlendMode: "screen",             // nice on dark backgrounds
-        filter: "blur(40px)",               // soften edges
-      }}
-    />
+      className="pointer-events-none fixed inset-0 z-[60] overflow-hidden"
+      style={{ mixBlendMode: "screen" }}
+    >
+      <div
+        ref={ref}
+        className="absolute left-0 top-0 will-change-transform"
+        style={{
+          width: size * 2,
+          height: size * 2,
+          background: `radial-gradient(${size}px circle at center, ${color}, transparent ${fade}%)`,
+          filter: "blur(40px)",
+        }}
+      />
+    </div>
   );
 }

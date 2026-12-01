@@ -1,4 +1,29 @@
 // data/projects.ts
+export type ProjectImage = {
+  src: string;            // path under /public, e.g. "/images/mesh-view.png"
+  alt: string;
+  width: number;          // intrinsic pixel size (sips -g pixelWidth -g pixelHeight file.png)
+  height: number;
+  caption?: string;
+};
+
+export type CaseStudySection = {
+  heading: string;
+  body: string[];         // paragraphs; leave empty while drafting
+  images?: ProjectImage[];
+};
+
+/**
+ * Optional long-form content. Any project with a caseStudy gets the extended page layout.
+ * While `draft` is true the extended content only renders in `npm run dev`;
+ * production builds show the simple project page instead.
+ */
+export type CaseStudy = {
+  draft?: boolean;
+  role?: string;
+  sections: CaseStudySection[];
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -6,14 +31,11 @@ export type Project = {
   summary?: string;
   madeAt?: string;
   builtWith?: string[];
-  link?: string;          // optional external URL
-  featured?: boolean;
-  featuredOrder?: number; // display order for featured projects (lower = first)
-
-  // NEW: fields for detail page
-  description?: string[]; // paragraphs
-  highlights?: string[];  // bullet list
-  images?: { src: string; alt?: string; width?: number; height?: number }[];
+  link?: string;          // external URL (live site or repo)
+  featured?: boolean;     // shown on the home page
+  featuredOrder?: number; // home page order (lower = first)
+  images?: ProjectImage[]; // first image is the card thumbnail and page hero
+  caseStudy?: CaseStudy;
 };
 
 export const projects: Project[] = [
@@ -28,16 +50,6 @@ export const projects: Project[] = [
     link: "https://kenii.app",
     featured: false,
     featuredOrder: 1,
-    description: [
-    "Led a ground-up redesign focused on performance, accessibility, and maintainability.",
-    "Built a modular component and template system."
-  ],
-  highlights: [
-    "95+ Core Web Vitals across pages",
-    "Edge-rendered pages with fast TTFB",
-    "Accessible components with testing"
-  ],
-  images: [{ src: "/images/kenii-dashboard.png", alt: "Kenii Catalog Dashboard" }]
   },
   {
     slug: "mesh",
@@ -50,16 +62,25 @@ export const projects: Project[] = [
     link: "https://github.com/itsrichardhaar/Mesh",
     featured: true,
     featuredOrder: 1,
-    description: [
-    "Led a ground-up redesign focused on performance, accessibility, and maintainability.",
-    "Built a modular component and template system."
-  ],
-  highlights: [
-    "95+ Core Web Vitals across pages",
-    "Edge-rendered pages with fast TTFB",
-    "Accessible components with testing"
-  ],
-  images: [{ src: "/images/mesh-dashboard.png", alt: "Mesh Desktop App Workspace View" }]
+    images: [{ src: "/images/mesh-dashboard.png", alt: "Mesh Desktop App Workspace View", width: 1220, height: 794 }],
+    caseStudy: {
+      draft: true, // TODO: write section copy, then remove this line to publish
+      role: "", // TODO: e.g. "Designer & engineer"
+      sections: [
+        {
+          heading: "Project discovery",
+          body: [], // TODO
+          images: [{ src: "/images/mesh-view.png", alt: "Mesh recent projects view", width: 1828, height: 1388 }],
+        },
+        { heading: "Token usage & cost analytics", body: [] }, // TODO
+        {
+          heading: "Session transcripts & embedded terminals",
+          body: [], // TODO
+          images: [{ src: "/images/Mesh-workspace.png", alt: "Mesh session transcript and terminal view", width: 1480, height: 887 }],
+        },
+        { heading: "LLM-powered project analyses", body: [] }, // TODO
+      ],
+    },
   },
   { 
     slug: "martin-community-college", 
@@ -83,16 +104,16 @@ export const projects: Project[] = [
     link: "https://earthcntr.org/jta-ai-tool",
     featured: true,
     featuredOrder: 2,
-    description: [
-    "Led a ground-up redesign focused on performance, accessibility, and maintainability.",
-    "Built a modular component and template system."
-  ],
-  highlights: [
-    "95+ Core Web Vitals across pages",
-    "Edge-rendered pages with fast TTFB",
-    "Accessible components with testing"
-  ],
-  images: [{ src: "/images/jta-tool.png", alt: "JTA AI Tool" }]
+    images: [{ src: "/images/jta-tool.png", alt: "JTA AI Tool", width: 2626, height: 1742 }],
+    caseStudy: {
+      draft: true, // TODO: write section copy, then remove this line to publish
+      role: "", // TODO
+      sections: [
+        { heading: "The challenge", body: [] }, // TODO
+        { heading: "How it works", body: [] }, // TODO
+        { heading: "What I built", body: [] }, // TODO
+      ],
+    },
   },
   { 
     slug: "robert-high-development", 
@@ -115,16 +136,16 @@ export const projects: Project[] = [
     link: "https://atmosled.co/",
     featured: true,
     featuredOrder: 3,
-    description: [
-    "Led the development of this brand website.",
-    "Built a reusable component and template system."
-  ],
-  highlights: [
-    "95+ Core Web Vitals across pages",
-    "Edge-rendered pages with fast TTFB",
-    "Accessible components with testing"
-  ],
-  images: [{ src: "/images/atmosled.png", alt: "Atmos LED" }]
+    images: [{ src: "/images/atmosled.png", alt: "Atmos LED", width: 1631, height: 880 }],
+    caseStudy: {
+      draft: true, // TODO: write section copy, then remove this line to publish
+      role: "", // TODO
+      sections: [
+        { heading: "Brand & motion", body: [] }, // TODO
+        { heading: "Shopify storefront integration", body: [] }, // TODO
+        { heading: "Architecture", body: [] }, // TODO
+      ],
+    },
   },
   {
     slug: "three-d-model-configurator",
@@ -136,16 +157,7 @@ export const projects: Project[] = [
     link: "https://built-rite-model-configurator-59t1.vercel.app",
     featured: false,
     featuredOrder: 4,
-    description: [
-    "Led a ground-up redesign focused on performance, accessibility, and maintainability.",
-    "Built a modular component and template system."
-  ],
-  highlights: [
-    "95+ Core Web Vitals across pages",
-    "Edge-rendered pages with fast TTFB",
-    "Accessible components with testing"
-  ],
-  images: [{ src: "/images/BuiltRite-Demo.png", alt: "BuiltRite Model" }]
+    images: [{ src: "/images/BuiltRite-Demo.png", alt: "BuiltRite Model", width: 1463, height: 765 }],
   },
   {
     slug: "builtrite-storage-systems-website",
@@ -244,16 +256,7 @@ export const projects: Project[] = [
     builtWith: ["Webflow", "jQuery", "SwiperJS"], 
     link: "https://www.essper.com", 
     featured: false,
-    description: [
-    "Led a ground-up redesign focused on performance, accessibility, and maintainability.",
-    "Built a modular component and template system."
-  ],
-  highlights: [
-    "95+ Core Web Vitals across pages",
-    "Edge-rendered pages with fast TTFB",
-    "Accessible components with testing"
-  ],
-  images: [{ src: "/images/essper.png", alt: "Essential Personnel Homepage" }]
+    images: [{ src: "/images/essper.png", alt: "Essential Personnel Homepage", width: 1144, height: 740 }],
   },
   { 
     slug: "springer-studios-redesign", 
@@ -331,16 +334,7 @@ export const projects: Project[] = [
     builtWith: ["WordPress", "PHP", "JavaScript"],
     link: "https://www.studsvik.com",
     featured: false,
-    description: [
-    "Led a ground-up redesign focused on performance, accessibility, and maintainability.",
-    "Built a modular component and template system."
-  ],
-  highlights: [
-    "95+ Core Web Vitals across pages",
-    "Edge-rendered pages with fast TTFB",
-    "Accessible components with testing"
-  ],
-  images: [{ src: "/images/Studsvik-2.png", alt: "Studsvik Homepage" }]
+    images: [{ src: "/images/Studsvik-2.png", alt: "Studsvik Homepage", width: 1349, height: 786 }],
   },
   { 
     slug: "durham-charter", 
@@ -527,3 +521,14 @@ export const projects: Project[] = [
     featured: false 
   },
 ];
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+/** Featured projects in home-page order. */
+export function featuredProjects(): Project[] {
+  return projects
+    .filter((p) => p.featured)
+    .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));
+}

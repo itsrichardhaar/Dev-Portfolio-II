@@ -5,12 +5,13 @@
   --color-bg: rgb(16, 21, 34);      /* deep navy background */
   --color-heading: #ffffff;         /* white headings */
   --color-copy: rgb(148, 163, 184); /* muted body text */
+  --color-highlight: rgb(45, 212, 191); /* teal: hover fills, tag backgrounds (used at /10, /25) */
+  --color-accent: rgb(94, 234, 212);    /* teal: tag text */
 }
 
 @layer components {
-  /* turn OFF the native underline */
   .link-underline {
-    text-decoration: none;              /* <-- important */
+    text-decoration: none;
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -29,17 +30,6 @@
   .link-underline:focus-visible {
     background-size: 100% 1px;          /* grow underline */
   }
-
-  /* thicker variant (optional) */
-  .link-underline-2 { background-size: 0% 2px; }
-  .link-underline-2:hover,
-  .link-underline-2:focus-visible { background-size: 100% 2px; }
-
-  /* If using @tailwind/typography (.prose), it underlines a tags by default.
-     This ensures .link-underline wins inside .prose blocks. */
-  .prose :where(a.link-underline) {
-    text-decoration: none !important;
-  }
 }
 
 * {
@@ -52,14 +42,7 @@
   display: none !important;
 }
 
-
-/* --- Type rhythm & link styling --- */
-:root {
-  --radius: 12px;
-}
-
-
-
+/* Body copy rhythm (custom; @tailwindcss/typography is not installed) */
 .prose {
   line-height: 1.7;
   letter-spacing: 0.005em;
@@ -72,21 +55,6 @@
   border-radius: 8px;
 }
 
-/* --- Minimal scrollbar for the right column --- */
-.scrollport::-webkit-scrollbar {
-  width: 10px;
-}
-.scrollport::-webkit-scrollbar-thumb {
-  background: color-mix(in oklab, currentColor 15%, transparent);
-  border-radius: 999px;
-  border: 3px solid transparent;
-  background-clip: content-box;
-}
-.scrollport {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, currentColor 20%, transparent) transparent;
-}
-
 /* --- Soft table polish --- */
 table th {
   font-weight: 600;
@@ -96,7 +64,6 @@ table td, table th {
   padding-block: 0.75rem;
 }
 
-
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
@@ -105,5 +72,3 @@ table td, table th {
     scroll-behavior: auto !important;
   }
 }
-
-
