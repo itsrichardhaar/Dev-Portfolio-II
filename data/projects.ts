@@ -124,7 +124,7 @@ export const projects: Project[] = [
     featuredOrder: 2,
     images: [{ src: "/images/jta-tool.png", alt: "JTA AI Tool", width: 2626, height: 1742 }],
     caseStudy: {
-      role: "", // TODO
+      role: "Full-Stack Engineer",
       sections: [
         {
           heading: "The challenge",
