@@ -25,12 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return { title: "Project not found" };
 
   return {
-    title: `${p.title} — Project`,
+    title: p.title,
+    alternates: { canonical: `/projects/${p.slug}` },
     description: p.summary,
     openGraph: {
       title: p.title,
       description: p.summary,
-      images: p.images?.slice(0, 1).map((img) => ({ url: img.src, width: img.width, height: img.height })),
+      // A page-level openGraph replaces the inherited one, so fall back to the site card explicitly.
+      images: p.images?.length
+        ? [{ url: p.images[0].src, width: p.images[0].width, height: p.images[0].height }]
+        : [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
   };
 }

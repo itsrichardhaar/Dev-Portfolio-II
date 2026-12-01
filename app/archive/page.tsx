@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Project Archive — Richard Haar",
+  title: "Project Archive",
   description: "A list of things I’ve worked on over the years.",
 };
 
