@@ -24,7 +24,7 @@ export const experience: ExperienceItem[] = [
     org: "Springer Studios",
     time: "2022 — Present",
     bullets: [
-      "Developed an internal analytics platform using TypeScript, React, Node.js, LLM APIs, Docker and CI/CD piplines to track LLM token usage and improve cost visibility and resources mamangement across engineering team.",
+      "Developed an internal analytics platform using TypeScript, React, Node.js, LLM APIs, Docker and CI/CD pipelines to track LLM token usage and improve cost visibility and resources management across engineering team.",
       "Built an AI Chatbot using TypeScript, Python, LangGraph and ChromaDB RAG pipelines over internal documents to improve employee onboarding and SOP research.",
       "Automated manual, labor-heavy business process with LLM APIs using Claude Code and Open AI Codex, replacing repetitive human steps and reducing turnaround time.",
       "Build, style, and ship high-quality websites, mobile apps, and design systems.",
